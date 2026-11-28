@@ -2,7 +2,7 @@ package one.yuqas.utils;
 
 import com.google.gson.JsonObject;
 import net.fabricmc.loader.api.FabricLoader;
-import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.Minecraft;
 import one.yuqas.TrTierListTagger;
 
 import java.net.URI;
@@ -78,9 +78,9 @@ public class TelemetryManager {
 
     private static String getAccountType() {
         try {
-            MinecraftClient client = MinecraftClient.getInstance();
-            if (client != null && client.getSession() != null) {
-                UUID uuid = client.getSession().getUuidOrNull();
+            Minecraft client = Minecraft.getInstance();
+            if (client != null && client.getUser() != null) {
+                UUID uuid = client.getUser().getProfileId();
                 if (uuid != null && uuid.version() == 4) {
                     return "premium";
                 }
