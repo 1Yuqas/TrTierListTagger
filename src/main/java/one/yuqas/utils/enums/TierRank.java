@@ -18,7 +18,7 @@ public enum TierRank {
     }
 
     public int getColor() {
-        return color;
+        return this.color;
     }
 
     public static TierRank fromName(String tierName) {
