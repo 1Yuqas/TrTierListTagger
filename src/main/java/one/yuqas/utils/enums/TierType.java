@@ -12,7 +12,9 @@ public enum TierType {
     NETHPOT("\uE996", new Color(0x625E5E).getRGB(), new Color(0x312E2E).getRGB()),
     SMP("\uE997", new Color(0x3FB38E).getRGB(), new Color(0x1B6152).getRGB()),
     AXE("\uE998", new Color(0x55FFFF).getRGB(), new Color(0x00AAAA).getRGB()),
-    GAPPLE("\uE999", new Color(0xFFD700).getRGB(), new Color(0xDAA520).getRGB());
+    GAPPLE("\uE999", new Color(0xFFD700).getRGB(), new Color(0xDAA520).getRGB()),
+    SPEARMACE("", new Color(0x599AFF).getRGB(), new Color(0x4B77C2).getRGB()),
+    ELYTRA("", new Color(0xFFFFFF).getRGB(), new Color(0xAAAAAA).getRGB());
 
     private final String unicode;
     private final int htColor;

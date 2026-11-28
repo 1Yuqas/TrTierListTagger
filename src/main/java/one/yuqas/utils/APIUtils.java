@@ -3,6 +3,7 @@ package one.yuqas.utils;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import net.minecraft.network.chat.Component;
+import one.yuqas.utils.enums.TierRank;
 import one.yuqas.utils.enums.TierType;
 
 import java.io.InputStreamReader;
@@ -152,9 +153,7 @@ public class APIUtils {
 
     private static Component formatTierText(TierType type, String tier, boolean compact) {
         String tierName = tier.toUpperCase();
-        int tierColor = tierName.startsWith("HT")
-                ? type.getHtColor()
-                : type.getLtColor();
+        int tierColor = TierRank.fromName(tierName).getColor();
 
         Component component = Component.empty()
                 .append(Component.literal(type.getIcon() + " "));
@@ -174,7 +173,7 @@ public class APIUtils {
 
     private static Component formatBestText(BestTierResult best) {
         String tierName = best.tier.toUpperCase();
-        int color = tierName.startsWith("HT") ? best.type.getHtColor() : best.type.getLtColor();
+        int color = TierRank.fromName(tierName).getColor();
 
         return Component.empty()
                 .append(Component.literal(best.type.getIcon() + " "))
